@@ -9,7 +9,7 @@ import pandas as pd
 DEG = 2.0          # 직접 정한 기준: 목표보다 2도 이상
 HOLD = 10          # 직접 정한 기준: 10분 이어지면 알림
 PER_WEEK = 1       # 직접 정한 기준: 헛경보는 일주일에 1번까지
-VALVE = 95.0       # 연습 구간 분포를 보고 정한 값: 밸브를 다 열었다 = 명령 95% 이상
+VALVE = 95.0       # 연습 구간 분포를 보고 정한 값: 밸브 명령이 한계다 = 95% 이상
 REF_LINES = (18.0, 20.0, 22.0, 24.0)   # 참고로만 적는 고정선. 본 판정 상대(가)는 compare_dev.py가 연습 구간에서 고른다
 EVENT_C = 27.0     # 채점 규칙: 맞힐 사건 = 1분 평균이 27.0도를 넘음
 MERGE = 60         # 채점 규칙: 60분 안에 다시 켜지면 같은 건
@@ -25,7 +25,7 @@ MIN = pd.Timedelta("1min")
 
 # ---- 신호: 1분마다 참/거짓. 빈 값이 있으면 거짓 ----
 def rule_signal(f, valve=VALVE, deg=DEG):
-    """직접 정한 규칙: 밸브를 다 열었는데도 물이 목표보다 deg도 이상 덥다. valve=None이면 밸브를 안 본다(상대 나)."""
+    """직접 정한 규칙: 밸브 명령이 한계인데도 물이 목표보다 deg도 이상 덥다. valve=None이면 밸브를 안 본다(상대 나)."""
     over = (f["water_supply_c"] - f["water_sp_c"]).round(3)   # 20.3-18이 2.3000…07이 되는 것을 막는다
     return (over >= deg) if valve is None else (f["valve_cmd_pct"] >= valve) & (over >= deg)
 

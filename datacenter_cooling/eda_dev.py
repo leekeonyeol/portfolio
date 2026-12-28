@@ -85,7 +85,7 @@ def panel(ax, title, unit):
 
 h = f.resample("1h").mean()
 fig, ax = plt.subplots(4, 1, figsize=(12, 11), sharex=True, gridspec_kw={"height_ratios": [1.2, 1, 1, 1]})
-panel(ax[0], "냉각수 공급 온도는 설정값을 따라가다가, 7/21부터 자주 설정값 위로 벗어난다", "℃")
+panel(ax[0], "냉수 공급 온도는 설정값을 따라가다가, 7/21부터 자주 설정값 위로 벗어난다", "℃")
 ax[0].plot(h.index, h["water_supply_c"], color=BLUE, lw=2)
 ax[0].step(f.index, f["water_sp_c"], color=GRAY, lw=1.5, ls="--")
 ax[0].text(h.index[2], 18.3, "물 온도(1시간 평균)", color="#191919")
@@ -95,7 +95,7 @@ ax[0].annotate("7/5 밤 냉동기 전력 급감\n1분 값 최고 23.3℃", xy=(p
                xytext=(pd.Timestamp("2021-07-07 06:00", tz="UTC"), 21), va="center",
                arrowprops={"arrowstyle": "-", "color": GRAY})
 ax[0].text(CHANGE, 21.6, " 7/20 설정값\n 18→16℃", ha="left")
-panel(ax[1], "그 뒤로 물 밸브가 거의 끝까지 열려 있다", "밸브 명령 %")
+panel(ax[1], "그 뒤로 밸브 명령이 자주 한계(100%) 가까이 올라간다", "밸브 명령 %")
 ax[1].plot(h.index, h["valve_cmd_pct"], color=BLUE, lw=2)
 ax[1].set_ylim(0, 105)
 panel(ax[2], "7/18과 7/23~24에는 IT 전력도 함께 올랐다", "kW")
@@ -121,7 +121,7 @@ for k, col, lab, y in (("it_kw", DARK, "IT 전력", 920), ("chiller_kw", BLUE, "
     ax[0].plot(e.index, e[k], color=col, lw=2)
     ax[0].text(e.index[1], y, lab)
 ax[0].set_ylim(0, 1050)
-panel(ax[1], "② 밸브가 9분 만에 95% 넘게 열렸다", "밸브 명령 %")
+panel(ax[1], "② 밸브 명령이 9분 만에 95%를 넘었다", "밸브 명령 %")
 ax[1].plot(e.index, e["valve_cmd_pct"], color=BLUE, lw=2)
 ax[1].set_ylim(0, 105)
 panel(ax[2], "③ 그래도 물 온도는 40분 동안 18 → 23.3℃로 올랐다", "℃")
