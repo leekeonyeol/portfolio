@@ -1,0 +1,55 @@
+{
+ "model": "선형회귀",
+ "inputs": [
+  "outdoor_c",
+  "outdoor_1h_c",
+  "outdoor_rh_pct",
+  "it_kw",
+  "it_1h_kw",
+  "water_sp_c",
+  "hour_sin",
+  "hour_cos"
+ ],
+ "line_kw": 95,
+ "after_change_min": 30,
+ "direction": "양쪽",
+ "seed": 42,
+ "cv_val_mae": 20.61,
+ "passed": true,
+ "train_rows": 33896,
+ "train_range": {
+  "outdoor_c": [
+   16.6200008392334,
+   36.630001068115234
+  ],
+  "outdoor_1h_c": [
+   16.747,
+   36.523
+  ],
+  "outdoor_rh_pct": [
+   20.0,
+   94.0
+  ],
+  "it_kw": [
+   649.5999755859375,
+   1314.800048828125
+  ],
+  "it_1h_kw": [
+   660.018,
+   1180.365
+  ],
+  "water_sp_c": [
+   16.0,
+   18.0
+  ],
+  "hour_sin": [
+   -1.0,
+   1.0
+  ],
+  "hour_cos": [
+   -1.0,
+   1.0
+  ]
+ },
+ "facility_sha256": "f5414e58f7bbb1f0456765625bd10649cf5c2ea372525c6b27414272beac2a3b"
+}
